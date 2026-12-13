@@ -1,40 +1,23 @@
-let homeScoreEl = document.getElementById("home-score")
-let guestScoreEl = document.getElementById("guest-score")
-let homeScore = 0 
-let guestScore = 0
+const scoreEls = {
+    home: document.getElementById("home-score"),
+    guest: document.getElementById("guest-score")
+}
+const scores = { home: 0, guest: 0 }
 
-function addHome1(){
-    homeScore += 1
-    homeScoreEl.innerText = homeScore
-}
-function addHome2(){
-  homeScore += 2
-  homeScoreEl.innerText = homeScore
-  
-}
-function addHome3(){
-  homeScore += 3
-  homeScoreEl.innerText = homeScore
-  
+function render() {
+    scoreEls.home.innerText = scores.home
+    scoreEls.guest.innerText = scores.guest
 }
 
-function addGuest1(){
-  guestScore += 1
-  guestScoreEl.innerText = guestScore
-}
+document.querySelectorAll("button[data-team]").forEach(function (button) {
+    button.addEventListener("click", function () {
+        scores[button.dataset.team] += Number(button.dataset.points)
+        render()
+    })
+})
 
-function addGuest2(){
-  guestScore += 2
-  guestScoreEl.innerText = guestScore
-  
-}
-function addGuest3(){
-  guestScore += 3
-  guestScoreEl.innerText = guestScore
-  
-}
-
-function newGame(){
-  homeScoreEl.innerText = 0
-  guestScoreEl.innerText = 0  
-}
+document.getElementById("new-game").addEventListener("click", function () {
+    scores.home = 0
+    scores.guest = 0
+    render()
+})
