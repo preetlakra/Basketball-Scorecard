@@ -1,6 +1,6 @@
 # Basketball Scoreboard
 
-A simple basketball scoreboard for keeping score between a **Home** and a **Guest** team. Built with plain HTML, CSS and JavaScript as part of Scrimba's [Learn JavaScript](https://scrimba.com/learn-javascript-c0v) course.
+A simple basketball scoreboard for keeping score between a **Home** and a **Guest** team. Built with plain HTML, CSS and JavaScript.
 
 **Live site:** https://preetlakra.github.io/Basketball-Scorecard/
 
