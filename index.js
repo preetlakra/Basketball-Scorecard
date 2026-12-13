@@ -33,6 +33,7 @@ function replay(el, className) {
 // Show a "+2" that floats up out of the score panel
 function floatPoints(team, points) {
     const box = document.querySelector(`#${team} .score-box`)
+    if (!box) return
     const tag = document.createElement("span")
     tag.className = "float"
     tag.textContent = "+" + points
@@ -46,9 +47,10 @@ function render() {
     teams.forEach(function (team) {
         document.getElementById(team + "-score").textContent = scores[team]
         const other = team === "home" ? "guest" : "home"
-        document.getElementById(team).classList.toggle("leading", scores[team] > scores[other])
+        const panel = document.getElementById(team)
+        if (panel) panel.classList.toggle("leading", scores[team] > scores[other])
     })
-    undoBtn.disabled = history.length === 0
+    if (undoBtn) undoBtn.disabled = history.length === 0
     saveScores()
 }
 
@@ -69,7 +71,7 @@ document.querySelectorAll("button[data-team]").forEach(function (button) {
     })
 })
 
-undoBtn.addEventListener("click", function () {
+undoBtn?.addEventListener("click", function () {
     const last = history.pop()
     if (!last) return
     teams.forEach(function (team) {
