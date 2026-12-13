@@ -1,51 +1,85 @@
+@font-face {
+    font-family: "DSEG7";
+    src: url("https://cdn.jsdelivr.net/npm/dseg@0.46.0/fonts/DSEG7-Classic/DSEG7Classic-Bold.woff2") format("woff2");
+}
+
+@font-face {
+    font-family: "DSEG14";
+    src: url("https://cdn.jsdelivr.net/npm/dseg@0.46.0/fonts/DSEG14-Classic/DSEG14Classic-Regular.woff2") format("woff2");
+}
+
 body {
-    background-color: #1B244A;
     margin: 0;
-}
-
-p {  
-    color: #F94F6D;
-    font-size: 50px;
-}
-
-button {
-    padding: 10px;
-    border-radius: 10px;
-    background-color: #346739;
-    color: white;
-}
-
-h3 {
-    
-    margin-left: 25%;
-    color: white;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    background-color: #1b244a;
+    font-family: Verdana, sans-serif;
+    flex-direction: column;
+    justify-content: center;
 }
 
 .container {
-    
-    margin-top: 50px;
     display: flex;
     justify-content: space-around;
+    width: 100%;
+    flex-wrap: wrap;
+    gap: 40px;
 }
 
-.score-container {
-    border-radius: 20px;
-    margin-bottom: 50px;
+.container > div {
     display: flex;
-    justify-content: space-around;
-    background-color:  black;
+    flex-direction: column;
+    align-items: center;
 }
 
-#reset-btn {
-    margin: 50px;
+h3 {
+    color: #eeeeee;
+    font-size: 64px;
+    margin: 0 0 30px;
+}
+
+.score {
+    width: 310px;
+    height: 240px;
     display: flex;
-    justify-content: space-around;
+    justify-content: center;
+    align-items: center;
+    margin: 0 0 52px;
+    background-color: #080001;
+    border-radius: 8px;
+    color: #f94f6d;
+    font-family: "DSEG7", monospace;
+    font-size: 130px;
 }
 
-#reset-button{
-    border-radius: 20px;
-    border: 2px solid black;
-    background-color: #F94F6D;  
+.buttons {
+    display: flex;
+    gap: 20px;
+}
+
+button {
+    width: 90px;
+    height: 90px;
+    background: transparent;
+    border: 3px solid #9aabd8;
+    border-radius: 5px;
+    color: #9aabd8;
+    font-family: "DSEG14", monospace;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+.new-game {
+    width: auto;
+    height: auto;
+    margin-top: 60px;
+    padding: 15px 30px;
+    font-size: 30px;
+}
 
 
+button:hover {
+    background-color: #9aabd8;
+    color: #1b244a;
 }
