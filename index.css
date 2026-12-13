@@ -246,6 +246,65 @@ button:disabled {
     }
 }
 
+/* Phones turned sideways: short screen, so size everything by height */
+@media (max-height: 500px) and (orientation: landscape) {
+    body {
+        padding: 8px 16px;
+    }
+
+    .container {
+        gap: 24px;
+    }
+
+    .team {
+        flex: 1 1 0;
+        min-width: 0;
+    }
+
+    h3 {
+        font-size: clamp(18px, 7vh, 32px);
+        margin-bottom: 6px;
+    }
+
+    .score-box {
+        width: 100%;
+        height: 36vh;
+        aspect-ratio: auto;
+        margin-bottom: 10px;
+    }
+
+    .score {
+        font-size: clamp(32px, 20vh, 90px);
+    }
+
+    .buttons {
+        width: 100%;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    button {
+        height: 14vh;
+        min-height: 44px;
+        aspect-ratio: auto;
+        font-size: clamp(14px, 5vh, 22px);
+    }
+
+    .controls {
+        margin-top: 12px;
+    }
+
+    .control {
+        height: auto;
+        padding: 8px 24px;
+        font-size: clamp(14px, 5vh, 20px);
+    }
+
+    .float {
+        font-size: 18px;
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
     .bump,
     .drop,
