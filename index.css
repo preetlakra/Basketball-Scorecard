@@ -8,78 +8,252 @@
     src: url("https://cdn.jsdelivr.net/npm/dseg@0.46.0/fonts/DSEG14-Classic/DSEG14Classic-Regular.woff2") format("woff2");
 }
 
+:root {
+    --bg: #1b244a;
+    --panel: #080001;
+    --red: #f94f6d;
+    --blue: #9aabd8;
+    --white: #eeeeee;
+}
+
+* {
+    box-sizing: border-box;
+}
+
 body {
     margin: 0;
     min-height: 100vh;
+    min-height: 100dvh;
+    padding: 24px 16px;
     display: flex;
-    align-items: center;
-    background-color: #1b244a;
-    font-family: Verdana, sans-serif;
     flex-direction: column;
+    align-items: center;
     justify-content: center;
+    background-color: var(--bg);
+    font-family: Verdana, sans-serif;
 }
 
 .container {
     display: flex;
     justify-content: space-around;
     width: 100%;
-    flex-wrap: wrap;
+    max-width: 1000px;
     gap: 40px;
 }
 
-.container > div {
+.team {
     display: flex;
     flex-direction: column;
     align-items: center;
 }
 
 h3 {
-    color: #eeeeee;
+    color: var(--white);
     font-size: 64px;
     margin: 0 0 30px;
+    transition: color 0.3s;
 }
 
-.score {
+.score-box {
+    position: relative;
     width: 310px;
     height: 240px;
+    margin: 0 0 52px;
     display: flex;
     justify-content: center;
     align-items: center;
-    margin: 0 0 52px;
-    background-color: #080001;
+    background-color: var(--panel);
+    border: 3px solid transparent;
     border-radius: 8px;
-    color: #f94f6d;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.score {
+    margin: 0;
+    color: var(--red);
     font-family: "DSEG7", monospace;
     font-size: 130px;
+    text-shadow: 0 0 12px rgba(249, 79, 109, 0.6);
+}
+
+/* The team that is ahead gets a glowing panel */
+.leading .score-box {
+    border-color: var(--red);
+    box-shadow: 0 0 28px rgba(249, 79, 109, 0.55);
+}
+
+.leading h3 {
+    color: #ffffff;
 }
 
 .buttons {
-    display: flex;
+    display: grid;
+    grid-template-columns: repeat(3, 90px);
     gap: 20px;
 }
 
 button {
-    width: 90px;
     height: 90px;
     background: transparent;
-    border: 3px solid #9aabd8;
+    border: 3px solid var(--blue);
     border-radius: 5px;
-    color: #9aabd8;
+    color: var(--blue);
     font-family: "DSEG14", monospace;
     font-size: 24px;
     cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+    transition: transform 0.08s, background-color 0.15s, color 0.15s;
 }
 
-.new-game {
-    width: auto;
-    height: auto;
+button:focus-visible {
+    outline: 3px solid var(--white);
+    outline-offset: 3px;
+}
+
+@media (hover: hover) {
+    button:hover:not(:disabled) {
+        background-color: var(--blue);
+        color: var(--bg);
+    }
+}
+
+button:active:not(:disabled) {
+    transform: scale(0.9);
+    background-color: var(--red);
+    border-color: var(--red);
+    color: var(--panel);
+}
+
+button:disabled {
+    opacity: 0.35;
+    cursor: default;
+}
+
+.controls {
+    display: flex;
+    gap: 20px;
     margin-top: 60px;
+}
+
+.control {
+    height: auto;
     padding: 15px 30px;
     font-size: 30px;
 }
 
+/* Score animations */
+.bump {
+    animation: bump 0.3s ease-out;
+}
 
-button:hover {
-    background-color: #9aabd8;
-    color: #1b244a;
+.drop {
+    animation: drop 0.3s ease-out;
+}
+
+@keyframes bump {
+    40% {
+        transform: scale(1.2);
+        text-shadow: 0 0 30px rgba(249, 79, 109, 1);
+    }
+}
+
+@keyframes drop {
+    40% {
+        transform: scale(0.8);
+        opacity: 0.4;
+    }
+}
+
+.float {
+    position: absolute;
+    top: 12%;
+    right: 10%;
+    color: var(--white);
+    font-family: "DSEG14", monospace;
+    font-size: 28px;
+    pointer-events: none;
+    animation: float 0.8s ease-out forwards;
+}
+
+@keyframes float {
+    from {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    to {
+        opacity: 0;
+        transform: translateY(-50px);
+    }
+}
+
+/* Phones: keep both teams side by side so you can see both scores */
+@media (max-width: 700px) {
+    .container {
+        gap: 12px;
+    }
+
+    .team {
+        flex: 1 1 0;
+        min-width: 0;
+    }
+
+    h3 {
+        font-size: clamp(24px, 8vw, 40px);
+        margin-bottom: 16px;
+    }
+
+    .score-box {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 4 / 3;
+        margin-bottom: 20px;
+    }
+
+    .score {
+        font-size: clamp(36px, 13vw, 90px);
+    }
+
+    .buttons {
+        width: 100%;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    button {
+        height: auto;
+        aspect-ratio: 1;
+        min-height: 48px;
+        font-size: clamp(14px, 4.5vw, 22px);
+    }
+
+    .controls {
+        width: 100%;
+        gap: 12px;
+        margin-top: 36px;
+    }
+
+    .control {
+        flex: 1;
+        aspect-ratio: auto;
+        padding: 16px 8px;
+        font-size: clamp(14px, 4.5vw, 20px);
+    }
+
+    .float {
+        font-size: 18px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bump,
+    .drop,
+    .float {
+        animation-duration: 0.01s;
+    }
+
+    button {
+        transition: none;
+    }
 }
